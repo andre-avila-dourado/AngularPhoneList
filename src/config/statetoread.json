@@ -1,0 +1,45 @@
+[{
+        "id": 1,
+        "name": "Colorado",
+        "type": "country",
+        "initials": "CO"
+    }, {
+        "id": 2,
+        "name": "Connecticut",
+        "type": "country",
+        "initials": "CT"
+    },
+    {
+        "id": 3,
+        "name": "Flórida",
+        "type": "country",
+        "initials": "FL"
+    },
+    {
+        "id": 4,
+        "name": "Geórgia",
+        "type": "country",
+        "initials": "GA"
+    }, {
+        "id": 5,
+        "name": "Iowa",
+        "type": "country",
+        "initials": "IA"
+    },
+    {
+        "id": 6,
+        "name": "Indiana",
+        "type": "country",
+        "initials": "IN"
+    }, {
+        "id": 7,
+        "name": "Kansas",
+        "type": "country",
+        "initials": "KS"
+    }, {
+        "id": 8,
+        "name": "Louisiana",
+        "type": "country",
+        "initials": "LA"
+    }
+]

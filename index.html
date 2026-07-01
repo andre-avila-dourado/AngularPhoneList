@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="Crud example" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="This is one more example using BootStrap and Ajax">
+    <meta name="author" content="AndreAvila">
+    <meta name="generator" content="AirSistemasWeb">
+    <!-- Title example -->
+    <title>Apresent my CodeAngularJS</title>
+    <!-- Add icon AirSistemasWeb -->
+    <link rel="shortcut icon" href="https://airsistemasweb.com.br/src/img/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="https://airsistemasweb.com.br/src/img/favicon.ico" type="image/x-icon">
+    <!-- Bootstrap core CSS -->
+    <link href="assets/dist/css/bootstrap.css" rel="stylesheet">
+    <!-- Custom styles for this template -->
+    <link href="assets/css/style.css" rel="stylesheet">
+    <!-- Jquery JS -->
+    <script src="assets/js/jquery-1.9.1.js"></script>
+    <!-- Bootstrap core JS -->
+    <script src="assets/dist/js/bootstrap.min.js"></script>
+    <!-- Angular JS -->
+    <script src="assets/angular/angular.js"></script>
+    <!-- Angular JS Messages -->
+    <script src="assets/angular/angular-messages.js"></script>
+    <!-- Angular JS Custon Scope -->
+    <script src="assets/js/angular-scope.js"></script>
+
+</head>
+
+<body ng-app="angularPhoneGuider">
+    <header>
+        <div class="collapse bg-dark" id="navbarHeader">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-8 col-md-7 py-4">
+                        <h4 class="text-white">About this code</h4>
+                        <p class="text-alternate">This is my experiency code desenv. But is not a functional production, this is a code test.</p>
+                    </div>
+                    <div class="col-sm-4 offset-md-1 py-4">
+                        <h4 class="text-white">Contact me</h4>
+                        <ul class="list-unstyled">
+                            <li><a href="https://www.facebook.com/Airsistemasweb-340708819411175/?fref=ts" target="_blank" class="text-white">Facebook</a></li>
+                            <li><a href="https://br.linkedin.com/in/andr%C3%A9-luis-%C3%A1vila-a09b9b115" target="_blank" class="text-white">Linkedin</a></li>
+                            <li><a href="https://plus.google.com/107408100208647975760" target="_blank" class="text-white">Google plus</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="row">
+                    <a href="https://airsistemasweb.com.br" target="_blank" class="navbar-brand d-flex align-items-center">
+                        <img src="assets/img/airlogo.png" alt="" width="220" height="220" class="img-thumbnail" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true" class="mr-2">
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="navbar navbar-dark bg-dark shadow-sm">
+            <div class="container d-flex justify-content-between">
+                <a href="#" class="navbar-brand d-flex align-items-center" data-toggle="collapse" data-target="#navbarHeader">
+                    <strong>User Guide Phone</strong>
+                </a>
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarHeader" aria-controls="navbarHeader" aria-expanded="true" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main role="main" ng-controller="angularPhoneCtrl">
+        <section class="jumbotron text-center">
+            <div class="container">
+                <h1>{{app}}</h1>
+                <p class="lead text-muted">{{title}}</p>
+            </div>
+        </section>
+        <div class="container">
+            <form name="locationForm">
+                <input class="form-control form-contact-input" type="text" ng-model="location.name" id="name" name="name" value="" size=20 maxlength=20 placeholder="Name" ng-required="true" ng-minlength="10" />
+                <input class="form-control form-contact-input" type="text" ng-model="location.phone" id="phone" name="phone" value="" size=20 maxlength=20 placeholder="Phone" ng-required="true" ng-pattern="/^\d{2}\s\d{4,5}-\d{4}$/" />
+                <input class="form-control form-contact-input" type="text" ng-model="location.email" id="email" name="email" value="" size=20 maxlength=30 placeholder="Email" ng-required="true" ng-pattern="/^[a-z]+[a-z0-9._]+@[a-z]+\.[a-z.]{2,5}$/" />
+                <input class="form-control form-contact-input" type="text" ng-model="location.location" id="location" name="location" value="" size=20 maxlength=30 placeholder="Location" ng-required="true" />
+                <select class="form-control form-contact-input" name="state" ng-model="location.state" ng-options="itens.name + ' - ' + itens.initials  for itens in states | orderBy:'id'" ng-required="true">
+                    <option value="">Selec the State</option>
+                </select>
+                <button class="form-contact-button btn btn-success" ng-click="adicionarlocation(location)" ng-disabled="locationForm.$invalid">Enviar</button>
+                <button class="btn btn-danger btn-block" ng-click="apagarlocations(locations)" ng-if="islocationSelect(locations)">Delete States</button>
+            </form>
+            <div ng-show="locationForm.name.$dirty || locationForm.name.$touched" ng-messages="locationForm.name.$error">
+                <div ng-message="required" class="alert alert-danger">
+                    Por favor, preencha o campo nome
+                </div>
+                <div ng-message="minlength" class="alert alert-danger">
+                    O campo nome deve ter no mínimo 10 caracteres.
+                </div>
+            </div>
+
+            <div ng-show="locationForm.phone.$error.required && locationForm.phone.$dirty || locationForm.phone.$touched" class="alert alert-danger">
+                Por favor, preencha o campo phone
+            </div>
+            <div ng-show="locationForm.phone.$error.pattern" class="alert alert-danger">
+                O campo phone deve ter o formato DD DDDDD-DDDD.
+            </div>
+
+            <div ng-show="locationForm.email.$error.pattern || locationForm.email.$touched" class="alert alert-danger">
+                O campo email deve ter o formato user@domain.type
+            </div>
+
+            <div ng-show="locationForm.location.$error.required && locationForm.location.$dirty || locationForm.location.$touched" class="alert alert-danger">
+                Por favor, preencha o campo location
+            </div>
+
+            <div ng-show="locationForm.state.$error.required && locationForm.state.$dirty || locationForm.state.$touched" class="alert alert-danger">
+                Por favor, selecione o campo State
+            </div>
+
+            <input class="form-control busca" type="text" ng-model="requestFromFind" placeholder="Digite aqui a sua busca..." />
+
+            <table class="table table-striped small" ng-show="locations.length > 0" id="tablecode">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th><a href="" ng-click="orderFrom('name')">Nome</a></th>
+                        <th><a href="" ng-click="orderFrom('phone')">phone</a></th>
+                        <th><a href="" ng-click="orderFrom('email')">Email</a></th>
+                        <th>Location</th>
+                        <th>State</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr ng-class="{'select boldText': location.select}" ng-repeat="location in locations | filter:requestFromFind | orderBy:requestFromOrder:directFromOrder">
+                        <td><input type="checkbox" ng-model="location.select" /></td>
+                        <td>{{location.name}}</td>
+                        <td>{{location.phone}}</td>
+                        <td>{{location.email | lowercase}}</td>
+                        <td>{{location.location}}</td>
+                        <td ng-repeat="state in states | filter : location.state">{{state.initials}}
+
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+    </main>
+    <footer class="text-muted bg-dark">
+        <div class="container">
+            <p class="float-right">
+                <a href="#">Back to top</a>
+            </p>
+            <p>Example is &copy; <a href="https://airsistemasweb.com.br">AirSistemasWeb</a> using Bootstrap, download this and customize for me!</p>
+        </div>
+    </footer>
+</body>
+
+</html>
